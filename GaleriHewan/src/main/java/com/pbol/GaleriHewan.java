@@ -28,6 +28,9 @@ import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.UIManager;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
 
 public class GaleriHewan extends JFrame {
     public GaleriHewan() {
@@ -73,9 +76,8 @@ public class GaleriHewan extends JFrame {
     }
 
     private JPanel buatKartuHewan(String namaHewan, String namaFile, String suara, String sapaan) {
-        JPanel kartu = new JPanel(new BorderLayout());
+        JPanel kartu = new JPanel(new GridBagLayout());
         kartu.setBackground(Color.WHITE);
-        kartu.setBorder(BorderFactory.createEmptyBorder(55, 0, 8, 0));
 
         JLabel labelGambar = new JLabel();
         labelGambar.setHorizontalAlignment(JLabel.CENTER);
@@ -153,8 +155,18 @@ public class GaleriHewan extends JFrame {
             }
         });
 
-        kartu.add(labelGambar, BorderLayout.NORTH);
-        kartu.add(labelSuara, BorderLayout.SOUTH);
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.gridx = 0;
+        gbc.anchor = GridBagConstraints.CENTER;
+
+        gbc.gridy = 0;
+        gbc.insets = new Insets(0, 0, 10, 0);
+        kartu.add(labelGambar, gbc);
+
+        gbc.gridy = 1;
+        gbc.insets = new Insets(0, 0, 0, 0);
+        kartu.add(labelSuara, gbc);
+
         return kartu;
     }
 
